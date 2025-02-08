@@ -9,6 +9,7 @@ import './ApplicationForm.css';
 import { useField } from './context/FieldList';
 import { useAuthentication } from './context/Authentication';
 import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 const ApplicationForm = (properties) => {
   var validationMapBasedOnClass = {
@@ -217,6 +218,16 @@ const ApplicationForm = (properties) => {
         }
         navigate('/');
       }
+      var userInfo = {
+                        name : enteredCredentials.UserName,
+                        password : enteredCredentials.Password
+                      }
+      axios.get("http://localhost:8080/profile/login", {params : userInfo}).then(function(resp){
+        alert(resp.data);
+      }).catch(function(err){
+        debugger
+      })
+
     }
     function handleGoBackAction(){
       setInitialLoad(0);
