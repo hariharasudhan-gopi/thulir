@@ -39,6 +39,19 @@ const ApplicationForm = (properties) => {
       }
       var isValidCredentials = validateCredentials(enteredCredentials);
       if(isValidCredentials){
+
+        var userprofile = {
+          "firstname": enteredCredentials.Name.value,
+          "lastname" : enteredCredentials.Name.value,
+          "email" : enteredCredentials.Email.value,
+          "password" : enteredCredentials.Password.value
+        }
+        axios.post("http://localhost:8080/users/addUsers", userprofile).then(function(resp){
+          alert(resp.data);
+        }).catch(function(err){
+          debugger
+        })
+
         localStorage.setItem("UserName", enteredCredentials.Name.value);
         localStorage.setItem("Email", enteredCredentials.Email.value);
         localStorage.setItem("DateOfBirth", enteredCredentials.DateOfBirth.value);
