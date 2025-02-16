@@ -1,5 +1,7 @@
 package com.springReact.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +22,16 @@ public class MainController {
 	
 	@GetMapping("/profile/login")
 	public ResponseEntity<String> userLogin(@RequestParam String name, @RequestParam String password) {
-		if((name.equalsIgnoreCase("hh") || name.equalsIgnoreCase("aa")) && (password.equalsIgnoreCase("nn") || password.equalsIgnoreCase("bb"))) {
+		List<UserEntity> dbData = userRepository.findAll();
+		boolean found = false;
+		for (UserEntity dbUser : dbData) {
+		    if (dbUser.getFirstname().equals(name) &&
+		        dbUser.getPassword().equals(password)) {
+		        found = true;
+		        break;
+		    }
+		}
+		if(found) {
 			String message = "Hi " + name;
 			return new ResponseEntity<>(message, HttpStatus.OK);
 		}
