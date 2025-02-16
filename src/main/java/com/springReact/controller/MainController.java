@@ -1,13 +1,22 @@
 package com.springReact.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.springReact.model.UserEntity;
+import com.springReact.repo.UserRepository;
+
 @RestController
 public class MainController {
+	
+	@Autowired
+	private UserRepository userRepository;
 	
 	@GetMapping("/profile/login")
 	public ResponseEntity<String> userLogin(@RequestParam String name, @RequestParam String password) {
@@ -17,5 +26,10 @@ public class MainController {
 		}
 		return new ResponseEntity<>("Request failed", HttpStatus.BAD_REQUEST);
 	}
-
+	
+	@PostMapping("/users/addUsers")
+	public void createUser(@RequestBody UserEntity User) {
+		String name = User.getFirstname();
+		userRepository.save(User);
+	}
 }
