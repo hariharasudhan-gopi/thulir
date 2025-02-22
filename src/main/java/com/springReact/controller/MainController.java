@@ -22,7 +22,7 @@ public class MainController {
 	
 	@GetMapping("/profile/login")
 	public ResponseEntity<String> userLogin(@RequestParam String email, @RequestParam String password) {
-		String name;
+		String name = null;
 		List<UserEntity> dbData = userRepository.findAll();
 		boolean found = false;
 		for (UserEntity dbUser : dbData) {
