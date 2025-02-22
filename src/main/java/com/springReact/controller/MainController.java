@@ -22,12 +22,14 @@ public class MainController {
 	
 	@GetMapping("/profile/login")
 	public ResponseEntity<String> userLogin(@RequestParam String email, @RequestParam String password) {
+		String name;
 		List<UserEntity> dbData = userRepository.findAll();
 		boolean found = false;
 		for (UserEntity dbUser : dbData) {
 		    if (dbUser.getEmail().equals(email) &&
 		        dbUser.getPassword().equals(password)) {
 		        found = true;
+			name = dbUser.getFirstname();
 		        break;
 		    }
 		}
