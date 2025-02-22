@@ -12,3 +12,7 @@
 .hashErrorComponent input{
     border: red 1px solid;
 }
+
+.formContainer .hashComponent{
+    padding: 10px;
+}
