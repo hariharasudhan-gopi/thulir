@@ -13,7 +13,7 @@ const HashTextAreaComponent = (properties) => {
       {properties.showLabel ? (<label id = {properties.id}>{properties.label + " : "}</label>) : null}
       {properties.isEditable ? (
         <span className='fieldContainer'>
-          <textarea type= {properties.type} className = {properties.applicantType + "_" + properties.id} plaseholder = {properties.plaseHolder} onBlur={(eve) => hashFocusOut(eve)} value={properties.fieldValue ? properties.fieldValue : undefined}></textarea>
+          <textarea type= {properties.type} className = {properties.applicantType + "_" + properties.id} placeholder = {properties.placeholder} onBlur={(eve) => hashFocusOut(eve)} value={properties.fieldValue ? properties.fieldValue : undefined}></textarea>
           <p className='errorMessage hide'>{errorMessage && errorMessage[properties.fieldClass] ? errorMessage[properties.fieldClass] : "ErrorMsg"}</p>
         </span>
       ) : (
