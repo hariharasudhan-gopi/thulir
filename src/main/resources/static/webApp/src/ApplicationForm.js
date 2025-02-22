@@ -223,7 +223,7 @@ const ApplicationForm = (properties) => {
         document.getElementsByClassName('formContainer')[0].classList.add('hide')
         setInitialLoad(2);
         setIsLoggedIn(true);
-        if(enteredCredentials.UserName === "hh"){
+        if(resp.data === "Hari"){
           setIsAdminProfile(true);
         }else{
           setIsAdminProfile(false);
