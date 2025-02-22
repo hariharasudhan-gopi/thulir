@@ -13,7 +13,7 @@ const HashPasswordComponent = (properties) => {
         {properties.showLabel ? (<label id = {properties.id}>{properties.label + " : "}</label>) : null}
         {properties.isEditable ? (
           <span className='fieldContainer'>
-            <input type= {properties.type} className = {properties.applicantType + "_" + properties.id} plaseholder = {properties.plaseHolder} onBlur={(eve) => hashFocusOut(eve)}></input>
+            <input type= {properties.type} className = {properties.applicantType + "_" + properties.id} placeholder = {properties.placeholder} onBlur={(eve) => hashFocusOut(eve)}></input>
             <p className='errorMessage hide'>{errorMessage && errorMessage[properties.fieldClass] ? errorMessage[properties.fieldClass] : "ErrorMsg"}</p>
           </span>
         ) : (
