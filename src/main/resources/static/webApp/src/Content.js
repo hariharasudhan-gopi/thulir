@@ -13,14 +13,8 @@ const Content = () => {
   
   return (
     <div>
-      {/* {initialLoad <=0 && signUpPage()} */}
-      {/* <ApplicationForm applicantType = 'newUser' title = 'ABC Pvt. Ltd. WELCOMES YOU' fieldsList = {inputFields}/> */}
-      {/* {actionState === "editProfile" ? <ApplicationForm applicantType = 'newUser' title = 'KVR Associates Welcomes You' fieldsList = {fieldList} setInitialLoad = {setInitialLoad}/> : 
-      initialLoad === 2 ? <HomeContent/> :
-      initialLoad === 0 ? <ApplicationForm applicantType = 'existingUser' title = 'KVR Associates Welcomes You' fieldsList = {signInFields} setInitialLoad = {setInitialLoad}/> : 
-      <ApplicationForm applicantType = 'newUser' title = 'KVR Associates Welcomes You' fieldsList = {signUpFields} setInitialLoad = {setInitialLoad}/>} */}
 
-      {actionState === "editProfile" ? <ApplicationForm applicantType = 'newUser' title = 'KVR Associates Welcomes You' fieldsList = {fieldList} setInitialLoad = {setInitialLoad}/> : <HomeContent/> }
+      {actionState === "editProfile" ? <ApplicationForm applicantType = 'newUser' title = 'ThulirVanam Welcomes You' fieldsList = {fieldList} setInitialLoad = {setInitialLoad}/> : <HomeContent/> }
 
 
 
