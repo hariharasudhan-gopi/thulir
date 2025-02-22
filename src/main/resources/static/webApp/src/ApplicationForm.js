@@ -247,23 +247,23 @@ const ApplicationForm = (properties) => {
       <div className='formContainer'>
         {properties.fieldsList.map((fld) => {
             {if(fld.type === "text"){
-              return (<HashTextComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} plaseHolder={fld.plaseHolder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
+              return (<HashTextComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} placeholder={fld.placeholder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
             }else if(fld.type === "email"){
-              return (<HashEmailComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} plaseHolder={fld.plaseHolder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
+              return (<HashEmailComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} placeholder={fld.placeholder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
             }else if(fld.type === "tel"){
-              return (<HashPhoneComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} plaseHolder={fld.plaseHolder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
+              return (<HashPhoneComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} placeholder={fld.placeholder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
             }else if(fld.type === "date"){
-              return (<HashDateComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} plaseHolder={fld.plaseHolder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
+              return (<HashDateComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} placeholder={fld.placeholder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
             }else if(fld.type === "password"){
-              return (<HashPasswordComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} plaseHolder={fld.plaseHolder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
+              return (<HashPasswordComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} placeholder={fld.placeholder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
             }else if(fld.type === "password"){
-              return (<HashPasswordComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} plaseHolder={fld.plaseHolder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
+              return (<HashPasswordComponent id={fld.id} fieldClass={"fieldContainer_"+fld.id} label={fld.label} type={fld.type} applicantType={properties.applicantType} placeholder={fld.placeholder} isEditable={fld.isEditable} showLabel={fld.showLabel} fieldValue={fld.fieldValue ? fld.fieldValue : undefined}/>);
             }
             //else{
             //   return (
             //     <span className='inputFields'>
             //       <label id = {fld.id}>{fld.label}</label>
-            //       <input type= {fld.type} className = {properties.applicantType + "_" + fld.id} plaseholder = {fld.plaseHolder} onBlur={(eve) => focusoutHandling(eve)}></input>
+            //       <input type= {fld.type} className = {properties.applicantType + "_" + fld.id} placeholder = {fld.placeholder} onBlur={(eve) => focusoutHandling(eve)}></input>
             //       <p className='errorMessage hide'>ErrorMsg</p>
             //     </span>
             //   )
