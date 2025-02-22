@@ -207,8 +207,6 @@ const ApplicationForm = (properties) => {
       navigate('/SignUp');
     }
     function handleSignInAction(){
-      var validCredentials = {UserName : "hh" , Password : "nn"};
-      var userValidCredentials = {UserName : "aa" , Password : "bb"};
       var enteredCredentials = {};
       var fieldLen = properties.fieldsList.length;
       for (var i = 0; i < fieldLen; i++){
@@ -217,12 +215,11 @@ const ApplicationForm = (properties) => {
         var val = elem[0].value;
         enteredCredentials[properties.fieldsList[i].id] = val;
       }
-      if(JSON.stringify(validCredentials) === JSON.stringify(enteredCredentials) || JSON.stringify(userValidCredentials) === JSON.stringify(enteredCredentials)){
-        localStorage.setItem("UserName", enteredCredentials.UserName);
-        localStorage.setItem("Email", "hari@gmail.com");
-        localStorage.setItem("DateOfBirth", "2001-06-03");
-        localStorage.setItem("PhoneNo", "24234234");
-
+      var userInfo = {
+                        name : enteredCredentials.UserName,
+                        password : enteredCredentials.Password
+                      }
+      axios.get("http://localhost:8080/profile/login", {params : userInfo}).then(function(resp){
         document.getElementsByClassName('formContainer')[0].classList.add('hide')
         setInitialLoad(2);
         setIsLoggedIn(true);
@@ -232,15 +229,8 @@ const ApplicationForm = (properties) => {
           setIsAdminProfile(false);
         }
         navigate('/');
-      }
-      var userInfo = {
-                        name : enteredCredentials.UserName,
-                        password : enteredCredentials.Password
-                      }
-      axios.get("http://localhost:8080/profile/login", {params : userInfo}).then(function(resp){
-        alert(resp.data);
       }).catch(function(err){
-        debugger
+        alert("No User Exist With the Entered Credentials...");
       })
 
     }
