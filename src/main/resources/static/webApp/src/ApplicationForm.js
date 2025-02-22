@@ -170,7 +170,7 @@ const ApplicationForm = (properties) => {
       if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
           age--;
       }
-      if((age < 20 || isNaN(birthDate)) && !enteredCredentials.DateOfBirth.isError){
+      if(isNaN(birthDate) && !enteredCredentials.DateOfBirth.isError){
         // var customError = {};
         // customError["fieldContainer_" + fieldId] = "Please Enter Valid " + enteredCredentials.DateOfBirth.label;
         // setErrorMessage(errorMessage => ({...errorMessage, ["fieldContainer_" + fieldId] : customError[["fieldContainer_" + fieldId]]}));
