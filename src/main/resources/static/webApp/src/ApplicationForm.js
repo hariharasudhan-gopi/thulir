@@ -44,7 +44,9 @@ const ApplicationForm = (properties) => {
           "firstname": enteredCredentials.Name.value,
           "lastname" : enteredCredentials.Name.value,
           "email" : enteredCredentials.Email.value,
-          "password" : enteredCredentials.Password.value
+          "password" : enteredCredentials.Password.value,
+          "phonenumber" : enteredCredentials.PhoneNo.value,
+          "dateofbirth" : enteredCredentials.DateOfBirth.value
         }
         axios.post("http://localhost:8080/users/addUsers", userprofile).then(function(resp){
           alert(resp.data);
