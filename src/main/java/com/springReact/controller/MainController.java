@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.springReact.model.ProductEntity;
 import com.springReact.model.UserEntity;
+import com.springReact.repo.ProductRepository;
 import com.springReact.repo.UserRepository;
 
 @RestController
@@ -19,6 +21,9 @@ public class MainController {
 	
 	@Autowired
 	private UserRepository userRepository;
+	
+	@Autowired
+	private ProductRepository productRepository;
 	
 	@GetMapping("/profile/login")
 	public ResponseEntity<String> userLogin(@RequestParam String email, @RequestParam String password) {
@@ -34,7 +39,7 @@ public class MainController {
 		    }
 		}
 		if(found) {
-			String message = "Hi " + name;
+			String message = name;
 			return new ResponseEntity<>(message, HttpStatus.OK);
 		}
 		return new ResponseEntity<>("Request failed", HttpStatus.BAD_REQUEST);
@@ -44,5 +49,11 @@ public class MainController {
 	public void createUser(@RequestBody UserEntity User) {
 		String name = User.getFirstname();
 		userRepository.save(User);
+	}
+	
+	@PostMapping("/products/addProduct")
+	public void createProduct(@RequestBody ProductEntity Product) {
+		String name = Product.getProductname();
+		productRepository.save(Product);
 	}
 }
