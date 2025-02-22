@@ -14,8 +14,8 @@ const FieldProvider = ({children}) => {
                         {label : "Date Of Birth", type : "date", id : "DateOfBirth", isEditable : true, showLabel : true, requied : true},
                         {label : "Password", type : "password", id : "Password", isEditable : true, showLabel : true, requied : true},
                         {label : "Confirm Password", type : "password", id : "ConfirmPassword", isEditable : true, showLabel : true, requied : true}];
-    var signInFields = [{label : "UserName", type : "email", placeHolder : "Enter Your Email", id : "UserName", isEditable : true, showLabel : true, requied : true},
-                        {label : "Password", type : "password", id : "Password", isEditable : true, showLabel : true, requied : true}];
+    var signInFields = [{label : "UserName", type : "email", placeHolder : "Enter Your Email", id : "UserName", isEditable : true, showLabel : false, requied : true},
+                        {label : "Password", type : "password", placeHolder : "Enter Your Password", id : "Password", isEditable : true, showLabel : false, requied : true}];
     var listOfProducts = [  {name : "GrountNut", id : "Product1", imgUrl : ProductImg1, scale : "kilogram", isDefault : true, availableQantity : 100, purchaseQuantity : 1},
                             {name : "GrountNut Oil", id : "Product2", imgUrl : ProductImg2, scale : "liter", isDefault : true, availableQantity : 100, purchaseQuantity : 1},
                             {name : "Gingelly Oil", id : "Product3", imgUrl : ProductImg3, scale : "liter", isDefault : true, availableQantity : 100, purchaseQuantity : 1},
