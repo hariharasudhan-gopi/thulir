@@ -6,6 +6,7 @@ import HashPickListComponent from '../DynamicComponent/HashPickListComponent';
 import HashImageComponent from '../DynamicComponent/HashImageComponent';
 import { useState } from "react";
 import './AdminPage.css';
+import axios from 'axios';
 
 const AdminPage = () => {
 
@@ -28,6 +29,19 @@ const AdminPage = () => {
     listOfProducts.push(NewProduct);
     setProductList(listOfProducts);
     setAddNewProduct(false);
+    var addedProduct =  {
+                          "productname"       : ProductName,
+                          "quantity"          : parseInt(ProductQuantity),
+                          "scale"             : ProductScale,
+                          "availablestatus"   : true,
+                          "availablequantity" : parseInt(ProductQuantity),
+                          "imagesrc"          : ProductImage
+                        }
+    axios.post("http://localhost:8080/products/addProduct", addedProduct).then(function(){
+      alert("Product Added Successfully");
+    }).catch(function(err){
+      debugger
+    })
   }
 
   return (
