@@ -216,7 +216,7 @@ const ApplicationForm = (properties) => {
         enteredCredentials[properties.fieldsList[i].id] = val;
       }
       var userInfo = {
-                        name : enteredCredentials.UserName,
+                        email : enteredCredentials.UserName,
                         password : enteredCredentials.Password
                       }
       axios.get("http://localhost:8080/profile/login", {params : userInfo}).then(function(resp){
