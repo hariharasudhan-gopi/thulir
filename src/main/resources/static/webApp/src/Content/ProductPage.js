@@ -54,6 +54,22 @@ const ProductPage = () => {
     }
   }
   function handleAddToCart(event){
+    var currentuserProfile = localStorage.getItem('currentUserProfile');
+    currentuserProfile = JSON.parse(currentuserProfile);
+    var userId = currentuserProfile.id;
+    var product = {
+      "userid"      : userId,
+      "productname" : event.target.classList[0],
+      "status"      : 1
+    }
+    axios.post("http://localhost:8080/products/addToCart", product).then(function(resp){
+      alert(resp.data);
+      if(!isLoggedIn){
+        navigate('/Login');
+      }
+    }).catch(function(err){
+      debugger
+    })
     // var productName = event.target.classList[0];
     // setCartItems((prevItems) => [...prevItems, productName]);
     // cartCount.current = cartCount.current + 1;
