@@ -220,15 +220,21 @@ const ApplicationForm = (properties) => {
                         password : enteredCredentials.Password
                       }
       axios.get("http://localhost:8080/profile/login", {params : userInfo}).then(function(resp){
-        document.getElementsByClassName('formContainer')[0].classList.add('hide')
-        setInitialLoad(2);
-        setIsLoggedIn(true);
-        if(resp.data === "Hari"){
-          setIsAdminProfile(true);
+        if(resp.data.length){
+          document.getElementsByClassName('formContainer')[0].classList.add('hide')
+          setInitialLoad(2);
+          setIsLoggedIn(true);
+          localStorage.setItem("currentUserProfile", JSON.stringify(resp.data[0]));
+          if(resp.data[0].lastname === "Hari"){
+            setIsAdminProfile(true);
+          }else{
+            setIsAdminProfile(false);
+          }
+          navigate('/');
         }else{
-          setIsAdminProfile(false);
+          alert("No User Exist With the Entered Credentials...");
         }
-        navigate('/');
+        
       }).catch(function(err){
         alert("No User Exist With the Entered Credentials...");
       })
