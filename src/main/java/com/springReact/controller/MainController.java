@@ -1,5 +1,6 @@
 package com.springReact.controller;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,5 +56,16 @@ public class MainController {
 	public void createProduct(@RequestBody ProductEntity Product) {
 		String name = Product.getProductname();
 		productRepository.save(Product);
+	}
+	
+	@GetMapping("/products/getProducts")
+	public List<ProductEntity> getProducts() {
+		List<ProductEntity> productList = new ArrayList<>();
+		List<ProductEntity> dbData = productRepository.findAll();
+		boolean found = false;
+		for (ProductEntity dbProduct : dbData) {
+			productList.add(dbProduct);
+		}
+		return productList;
 	}
 }
