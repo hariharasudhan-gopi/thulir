@@ -19,16 +19,18 @@ public class ProductOrderStatusEntity {
     private String feedback;
     private String rating;
     private int status;
+    private Long userid;
     
     public ProductOrderStatusEntity() {}
     
-    public ProductOrderStatusEntity(String productname, int quantity, String remarks, String feedback, String rating, int status) {
+    public ProductOrderStatusEntity(String productname, int quantity, String remarks, String feedback, String rating, int status, Long userid) {
     	this.setProductname(productname);
     	this.setQuantity(quantity);
     	this.setRemarks(remarks);
     	this.setFeedback(feedback);
     	this.setRating(rating);
     	this.setStatus(status);
+    	this.setUserid(userid);
     }
 
 	public Long getId() {
@@ -85,6 +87,14 @@ public class ProductOrderStatusEntity {
 
 	public void setStatus(int status) {
 		this.status = status;
+	}
+
+	public Long getUserid() {
+		return userid;
+	}
+
+	public void setUserid(Long userid) {
+		this.userid = userid;
 	}
 
 }
