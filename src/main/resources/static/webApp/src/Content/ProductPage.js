@@ -6,13 +6,35 @@ import HashImageComponent from '../DynamicComponent/HashImageComponent'
 import HashCheckBoxComponent from '../DynamicComponent/HashCheckBoxComponent'
 import './ProductPage.css'
 import BuyNowPage from './BuyNowPage'
+import { useEffect } from 'react';
+import axios from 'axios';
 
 
 const ProductPage = () => {
 
+  useEffect(() => {
+    const fetchProductsData = async () => {
+      try {
+        const response = await axios.get("http://localhost:8080/products/getProducts");
+        const result = await response.data;
+        var resultLen = result.length;
+        for(var i = 0; i < resultLen; i++){
+          result[i].availableQantity = result[i].availablequantity;
+          result[i].name = result[i].productname;
+          result[i].imgUrl = result[i].imagesrc;
+        }
+        setProductList(result);
+      } catch (err) {
+        debugger
+      }
+    };
+
+    fetchProductsData();
+  }, []);
+
   const {isLoggedIn,isAdminProfile} = useAuthentication();
   const {cartItems,setCartItems,cartCount,listOfProducts,itemsToBuy,setItemsToBuy,productList,setProductList} = useField();
-
+  
   var productMap = {}
   
   productList.filter(function(prd){
@@ -32,37 +54,37 @@ const ProductPage = () => {
     }
   }
   function handleAddToCart(event){
-    var productName = event.target.classList[0];
-    setCartItems((prevItems) => [...prevItems, productName]);
-    cartCount.current = cartCount.current + 1;
-    if(!isLoggedIn){
-      navigate('/Login');
-    }
+    // var productName = event.target.classList[0];
+    // setCartItems((prevItems) => [...prevItems, productName]);
+    // cartCount.current = cartCount.current + 1;
+    // if(!isLoggedIn){
+    //   navigate('/Login');
+    // }
   }
   function handleRemoveFromCart(event){
-    var productName = event.target.classList[0];
-    setCartItems(cartItems.filter(item => item !== productName));
-    cartCount.current = cartCount.current - 1;
+    // var productName = event.target.classList[0];
+    // setCartItems(cartItems.filter(item => item !== productName));
+    // cartCount.current = cartCount.current - 1;
   }
   function handleBuyNow(event){
-    var productName = event.target.classList[0];
-    setItemsToBuy((prevItems) => [...prevItems, productName]);
+    // var productName = event.target.classList[0];
+    // setItemsToBuy((prevItems) => [...prevItems, productName]);
     // event.target.closest('.productContainer').classList.add('disableProduct')
   }
   function handleRemoveItem(event){
-    var productName = event.target.classList[0];
-    var updatedProductList = productList.map((item) => item.id === productName ? { ...item, isNotAvailable: true } : item);
-    setProductList(updatedProductList);
+    // var productName = event.target.classList[0];
+    // var updatedProductList = productList.map((item) => item.id === productName ? { ...item, isNotAvailable: true } : item);
+    // setProductList(updatedProductList);
   }
   function handleOutOfStock(event){
-    var productName = event.target.classList[0];
-    var updatedProductList = productList.map((item) => item.id === productName ? { ...item, isOutOfStock: true } : item);
-    setProductList(updatedProductList);
+    // var productName = event.target.classList[0];
+    // var updatedProductList = productList.map((item) => item.id === productName ? { ...item, isOutOfStock: true } : item);
+    // setProductList(updatedProductList);
   }
   function handleMarkAsAvailable(event){
-    var productName = event.target.classList[0];
-    var updatedProductList = productList.map((item) => item.id === productName ? { ...item, isOutOfStock: false } : item);
-    setProductList(updatedProductList);
+    // var productName = event.target.classList[0];
+    // var updatedProductList = productList.map((item) => item.id === productName ? { ...item, isOutOfStock: false } : item);
+    // setProductList(updatedProductList);
   }
   
   return (
