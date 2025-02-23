@@ -13,7 +13,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.springReact.model.ProductEntity;
+import com.springReact.model.ProductOrderStatusEntity;
 import com.springReact.model.UserEntity;
+import com.springReact.repo.ProductOrderStatusRepository;
 import com.springReact.repo.ProductRepository;
 import com.springReact.repo.UserRepository;
 
@@ -26,9 +28,13 @@ public class MainController {
 	@Autowired
 	private ProductRepository productRepository;
 	
+	@Autowired
+	private ProductOrderStatusRepository productOrderStatusRepository;
+	
 	@GetMapping("/profile/login")
-	public ResponseEntity<String> userLogin(@RequestParam String email, @RequestParam String password) {
+	public List<UserEntity> userLogin(@RequestParam String email, @RequestParam String password) {
 		String name = null;
+		List<UserEntity> userList = new ArrayList<>();
 		List<UserEntity> dbData = userRepository.findAll();
 		boolean found = false;
 		for (UserEntity dbUser : dbData) {
@@ -36,14 +42,15 @@ public class MainController {
 		        dbUser.getPassword().equals(password)) {
 		        found = true;
 			name = dbUser.getFirstname();
+			userList.add(dbUser);
 		        break;
 		    }
 		}
 		if(found) {
 			String message = name;
-			return new ResponseEntity<>(message, HttpStatus.OK);
+			return userList;
 		}
-		return new ResponseEntity<>("Request failed", HttpStatus.BAD_REQUEST);
+		return userList;
 	}
 	
 	@PostMapping("/users/addUsers")
@@ -67,5 +74,10 @@ public class MainController {
 			productList.add(dbProduct);
 		}
 		return productList;
+	}
+	
+	@PostMapping("/products/addToCart")
+	public void addProductsToCart(@RequestBody ProductOrderStatusEntity product) {
+		productOrderStatusRepository.save(product);
 	}
 }
