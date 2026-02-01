@@ -54,6 +54,10 @@ const ProductPage = () => {
     }
   }
   function handleAddToCart(event){
+    if(!isLoggedIn){
+      navigate('/Login');
+      return
+    }
     var currentuserProfile = localStorage.getItem('currentUserProfile');
     currentuserProfile = JSON.parse(currentuserProfile);
     var userId = currentuserProfile.id;
